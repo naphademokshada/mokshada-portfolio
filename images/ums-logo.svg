@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="University Management System logo">
+  <defs>
+    <linearGradient id="umsShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="umsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="#ffffff"/>
+  <!-- Shield Crest Outer -->
+  <path d="M128 24 L208 54 V122 C208 175 174 214 128 232 C82 214 48 175 48 122 V54 Z" fill="url(#umsShield)" stroke="url(#umsGold)" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Inner Trim -->
+  <path d="M128 40 L194 65 V121 C194 166 165 198 128 214 C91 198 62 166 62 121 V65 Z" fill="none" stroke="#fbbf24" stroke-width="2.5" opacity="0.45"/>
+  <!-- Graduation Cap -->
+  <polygon points="128,68 180,90 128,112 76,90" fill="url(#umsGold)"/>
+  <path d="M98 102 V120 C98 128 158 128 158 120 V102" fill="#f59e0b" opacity="0.9"/>
+  <line x1="176" y1="92" x2="176" y2="128" stroke="#fcd34d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="176" cy="131" r="5.5" fill="#fde68a"/>
+  <!-- Open Book -->
+  <path d="M84 148 Q106 138 128 150 Q150 138 172 148 V184 Q150 174 128 186 Q106 174 84 184 Z" fill="#f8fafc"/>
+  <line x1="128" y1="150" x2="128" y2="186" stroke="#1e3a8a" stroke-width="4"/>
+  <line x1="94" y1="159" x2="119" y2="156" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="94" y1="169" x2="119" y2="166" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="137" y1="156" x2="162" y2="159" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="137" y1="166" x2="162" y2="169" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+</svg>

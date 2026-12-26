@@ -164,7 +164,7 @@ const modalData = {
         smartspend: {
             theme: "theme-smartspend",
             image: "images/smartspend.jpg",
-            logo: "",
+            logo: "images/smartspend-logo.svg",
             alt: "SMARTSPEND-360x fintech analytics banner",
             badge: "AI & Fintech Analytics",
             title: "SMARTSPEND-360x",
@@ -181,7 +181,7 @@ const modalData = {
         ums: {
             theme: "theme-ums",
             image: "images/ums.jpg",
-            logo: "",
+            logo: "images/ums-logo.svg",
             alt: "University Management System campus banner",
             badge: "Desktop Application · Advanced Java",
             title: "University Management System",

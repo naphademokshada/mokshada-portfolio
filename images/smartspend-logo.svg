@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SMARTSPEND-360x logo">
+  <defs>
+    <linearGradient id="ssGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="52%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="ssBar" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ssArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="#ffffff"/>
+  <!-- Outer 360° Ring -->
+  <circle cx="128" cy="128" r="96" fill="none" stroke="url(#ssGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="520 85" transform="rotate(-35 128 128)"/>
+  <!-- Inner Soft Disk -->
+  <circle cx="128" cy="128" r="78" fill="#f5f3ff"/>
+  <!-- Financial Growth Bars -->
+  <rect x="74" y="138" width="22" height="36" rx="6" fill="url(#ssBar)"/>
+  <rect x="106" y="114" width="22" height="60" rx="6" fill="url(#ssBar)"/>
+  <rect x="138" y="92" width="22" height="82" rx="6" fill="url(#ssGrad)"/>
+  <rect x="170" y="72" width="12" height="102" rx="6" fill="#10b981" opacity="0.28"/>
+  <!-- Upward Trend Arrow -->
+  <path d="M68 126 C94 114, 114 96, 134 94 C150 92, 162 80, 178 66" fill="none" stroke="url(#ssArrow)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M158 66 L181 64 L179 87" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Accent Node -->
+  <circle cx="134" cy="94" r="6" fill="#ffffff" stroke="#7c3aed" stroke-width="4"/>
+  <!-- Base Line -->
+  <line x1="66" y1="180" x2="190" y2="180" stroke="#312e81" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+</svg>

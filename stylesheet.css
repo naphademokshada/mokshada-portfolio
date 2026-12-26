@@ -1946,30 +1946,34 @@ section {
 
 .modal-hero {
     position: relative;
-    height: 220px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 7.5;
+    max-height: 290px;
     overflow: hidden;
     background: var(--m-bg-1);
+    border-bottom: 1px solid var(--m-accent-border);
 }
 
 .modal-hero img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
 }
 
-.modal-hero-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, var(--m-bg-1) 96%);
+.modal-header-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.modal-hero-text {
-    position: absolute;
-    left: 28px;
-    right: 28px;
-    bottom: 18px;
-    z-index: 2;
+.modal-header-info {
+    min-width: 0;
 }
 
 .modal-badge {
@@ -1984,11 +1988,10 @@ section {
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 8px;
-    backdrop-filter: blur(6px);
 }
 
-.modal-hero-text h2 {
-    font-size: 30px;
+.modal-header-info h2 {
+    font-size: 28px;
     line-height: 1.2;
     color: #f8fafc;
     margin-bottom: 4px;
@@ -1997,11 +2000,12 @@ section {
 .modal-summary {
     color: var(--m-text-sub);
     font-size: 14.5px;
+    line-height: 1.45;
     margin-bottom: 0;
 }
 
 .modal-inner {
-    padding: 20px 28px 28px;
+    padding: 22px 28px 28px;
 }
 
 /* Modal Tabs */
@@ -2421,15 +2425,27 @@ section {
 }
 
 .modal-logo-badge {
-    width: 68px;
-    height: 68px;
-    border-radius: 16px;
+    width: 78px;
+    height: 78px;
+    border-radius: 18px;
     object-fit: contain;
+    object-position: center;
     background: #ffffff;
-    padding: 6px;
+    padding: 7px;
     border: 2px solid var(--m-accent-border);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
     flex-shrink: 0;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
+    .spend-stats { grid-template-columns: 1fr; }
+    .modal-hero { aspect-ratio: 16 / 9; }
+    .modal-header-bar { align-items: flex-start; gap: 14px; }
+    .modal-header-info h2 { font-size: 22px; }
+    .modal-logo-badge { width: 62px; height: 62px; padding: 5px; }
+    .modal-inner { padding: 18px 18px 24px; }
 }
 
 .modal-logo-badge[hidden] {
