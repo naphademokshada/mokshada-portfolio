@@ -1,20 +1,33 @@
 // ===================================================
-// Typed.js Hero Role Animation
+// Typed.js Hero Role Animation (smooth, full-word cycling)
 // ===================================================
-if (typeof Typed !== "undefined" && document.querySelector(".text")) {
-    new Typed(".text", {
-        strings: [
-            "Full-Stack Developer",
-            "Data Science & AI Enthusiast",
-            "Java & Python Programmer",
-            "SIH 2025 Semifinalist"
-        ],
-        typeSpeed: 75,
-        backSpeed: 50,
-        backDelay: 1300,
-        loop: true
-    });
-}
+(function initTyping() {
+    const target = document.querySelector(".home-content .text");
+    if (!target) return;
+
+    const roles = [
+        "Full-Stack Developer",
+        "Data Science & AI Enthusiast",
+        "Java & Python Programmer",
+        "SIH 2025 Semifinalist"
+    ];
+
+    if (typeof Typed !== "undefined") {
+        new Typed(target, {
+            strings: roles,
+            typeSpeed: 65,
+            backSpeed: 40,
+            startDelay: 450,
+            backDelay: 1500,
+            smartBackspace: false,
+            cursorChar: "|",
+            loop: true,
+            autoInsertCss: true
+        });
+    } else {
+        target.textContent = roles[0];
+    }
+})();
 
 // ===================================================
 // Mobile Menu Toggle
