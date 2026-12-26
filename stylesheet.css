@@ -1350,17 +1350,17 @@ section {
 
 .project-fullform {
     display: inline;
-    font-size: 0.56em;
+    font-size: 15.5px;
     font-weight: 500;
     color: #b8c4d9;
-    line-height: 1.35;
+    line-height: 1.4;
     letter-spacing: 0.1px;
 }
 
 .modal-header-info .project-fullform {
     color: var(--m-text-sub);
-    font-size: 0.52em;
-    opacity: 0.9;
+    font-size: 16.5px;
+    opacity: 0.92;
 }
 
 .projects .project-tagline {
