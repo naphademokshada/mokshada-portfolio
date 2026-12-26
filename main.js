@@ -832,8 +832,8 @@ document.addEventListener("keydown", (event) => {
 });
 
 // ===================================================
-// Contact Form — Direct Email to mokshadanaphade@gmail.com
-// (via FormSubmit AJAX with mailto fallback)
+// Contact Form — Fast Direct Email to mokshadanaphade@gmail.com
+// Uses FormData (skips CORS preflight round-trip) + keepalive + 8s timeout
 // ===================================================
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
@@ -851,7 +851,7 @@ if (contactForm && formStatus) {
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         formStatus.className = "form-status";
-        formStatus.innerHTML = "";
+        formStatus.textContent = "";
 
         if (honey) return; // spam trap
 
@@ -876,44 +876,55 @@ if (contactForm && formStatus) {
         const subject = subjectInput || `Portfolio Message from ${name}`;
         const mailtoUrl = `mailto:mokshadanaphade@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
 
+        const payload = new FormData();
+        payload.append("name", name);
+        payload.append("email", email);
+        payload.append("subject", subject);
+        payload.append("message", message);
+        payload.append("_replyto", email);
+        payload.append("_subject", subject);
+        payload.append("_template", "table");
+        payload.append("_captcha", "false");
+
         if (sendBtn) {
             sendBtn.disabled = true;
             sendBtn.textContent = "Sending...";
         }
+        formStatus.classList.add("sending");
+        formStatus.textContent = "Sending your message...";
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
 
         try {
             const response = await fetch("https://formsubmit.co/ajax/mokshadanaphade@gmail.com", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    name,
-                    email,
-                    subject,
-                    message,
-                    _replyto: email,
-                    _subject: subject,
-                    _template: "table",
-                    _captcha: "false"
-                })
+                headers: { "Accept": "application/json" },
+                body: payload,
+                keepalive: true,
+                signal: controller.signal
             });
 
+            clearTimeout(timeoutId);
             const data = await response.json().catch(() => ({}));
+            const msg = String(data.message || "").toLowerCase();
+
+            formStatus.className = "form-status";
             if (response.ok && data.success !== "false" && data.success !== false) {
                 formStatus.classList.add("success");
-                formStatus.textContent = "Successfully sent! Thank you for contacting me.";
+                formStatus.textContent = "✓ Successfully sent! Thank you for contacting me.";
                 contactForm.reset();
-            } else if (String(data.message || "").toLowerCase().includes("activat")) {
-                formStatus.classList.add("success");
-                formStatus.textContent = "Almost done! Check mokshadanaphade@gmail.com (including Spam) and click the one-time 'Activate Form' email from FormSubmit.";
+            } else if (msg.includes("activat")) {
+                formStatus.classList.add("error");
+                formStatus.textContent = "One-time setup: open the FormSubmit 'Activate Form' email in mokshadanaphade@gmail.com (check Spam) and click Activate.";
             } else {
                 throw new Error(data.message || "Delivery failed");
             }
         } catch (err) {
-            formStatus.classList.add("error");
-            formStatus.append("Could not send automatically. Please click ");
+            clearTimeout(timeoutId);
+            formStatus.className = "form-status error";
+            formStatus.textContent = "";
+            formStatus.append("Taking too long? Click ");
             const mailLink = document.createElement("a");
             mailLink.href = mailtoUrl;
             mailLink.textContent = "here to email directly";

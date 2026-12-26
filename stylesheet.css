@@ -1875,6 +1875,11 @@ section {
 
 .form-status.success {
     color: #5dffb3;
+    font-weight: 500;
+}
+
+.form-status.sending {
+    color: #7dd3fc;
 }
 
 .form-status.error {
