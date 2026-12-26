@@ -744,7 +744,17 @@ function openModal(type, id) {
     }
 
     modalBadge.textContent = item.badge;
-    modalTitle.textContent = item.title;
+    modalTitle.textContent = "";
+    const parenIdx = item.title.indexOf(" (");
+    if (parenIdx !== -1) {
+        modalTitle.append(item.title.slice(0, parenIdx) + " ");
+        const fullSpan = document.createElement("span");
+        fullSpan.className = "project-fullform";
+        fullSpan.textContent = item.title.slice(parenIdx + 1);
+        modalTitle.appendChild(fullSpan);
+    } else {
+        modalTitle.textContent = item.title;
+    }
     modalSummary.textContent = item.summary;
 
     modalBody.innerHTML = "";
