@@ -13,10 +13,13 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307001b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='30' fill='%2300eeff'%3EM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preload" as="image" href="profile1.jpg">
+    <link rel="preload" as="image" href="purple.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
 </head>
 
 <body>
@@ -69,7 +72,7 @@
 
         <div class="home-visual">
             <div class="glow-circle">
-                <img src="profile1.png" alt="Mokshada Naphade profile photo">
+                <img src="profile1.jpg" alt="Mokshada Naphade profile photo" fetchpriority="high" decoding="async">
             </div>
         </div>
     </section>
@@ -77,7 +80,7 @@
     <!-- ABOUT & EDUCATION SECTION -->
     <section class="about" id="about">
         <div class="about-img">
-            <img src="profile1.png" alt="About Mokshada Naphade">
+            <img src="profile1.jpg" alt="About Mokshada Naphade" loading="lazy" decoding="async">
         </div>
 
         <div class="about-text">
@@ -778,7 +781,7 @@
         </div>
     </div>
 
-    <script src="main.js"></script>
+    <script src="main.js" defer></script>
 </body>
 
 </html>

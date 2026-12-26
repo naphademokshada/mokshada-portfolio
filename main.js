@@ -97,10 +97,23 @@ window.addEventListener("scroll", handleScroll, { passive: true });
 handleScroll();
 
 // ===================================================
-// Scroll Reveal & Skills Animation Observer
+// Scroll Reveal & Skills Animation Observer (Bulletproof)
 // ===================================================
 const revealItems = document.querySelectorAll(".reveal");
 const skillsSection = document.getElementById("skills");
+
+function revealVisibleNow() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    revealItems.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 60) {
+            el.classList.add("visible");
+        }
+    });
+    if (skillsSection && skillsSection.getBoundingClientRect().top < vh + 60) {
+        skillsSection.classList.add("in-view");
+    }
+}
 
 if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -112,7 +125,7 @@ if ("IntersectionObserver" in window) {
                 }
             });
         },
-        { threshold: 0.12 }
+        { threshold: 0.05, rootMargin: "0px 0px 50px 0px" }
     );
 
     revealItems.forEach((el) => revealObserver.observe(el));
@@ -127,10 +140,14 @@ if ("IntersectionObserver" in window) {
                     }
                 });
             },
-            { threshold: 0.1 }
+            { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
         );
         skillsObserver.observe(skillsSection);
     }
+
+    window.addEventListener("hashchange", () => setTimeout(revealVisibleNow, 150));
+    window.addEventListener("load", revealVisibleNow);
+    setTimeout(revealVisibleNow, 120);
 } else {
     revealItems.forEach((el) => el.classList.add("visible"));
     if (skillsSection) skillsSection.classList.add("in-view");
