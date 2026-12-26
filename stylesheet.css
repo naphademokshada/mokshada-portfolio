@@ -497,41 +497,104 @@ section {
     margin-bottom: 0;
 }
 
-/* Education Block */
+/* Education Block — Realistic Glassmorphic Academic Timeline */
 .education-block {
     margin-bottom: 30px;
+    padding: 24px 24px 22px;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.08), transparent 50%),
+        linear-gradient(155deg, rgba(17, 22, 44, 0.68) 0%, rgba(10, 12, 26, 0.6) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .sub-heading {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
-    color: var(--accent);
+    color: #f8fafc;
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.sub-heading i {
+    color: #38bdf8;
+    font-size: 24px;
 }
 
 .edu-list {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .edu-item {
-    padding: 16px 20px;
-    border-radius: 16px;
-    background: var(--card-bg);
-    border-left: 3px solid var(--accent);
-    border-top: 1px solid rgba(0, 238, 255, 0.14);
-    border-right: 1px solid rgba(0, 238, 255, 0.14);
-    border-bottom: 1px solid rgba(0, 238, 255, 0.14);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    --e-accent: #38bdf8;
+    --e-soft: rgba(56, 189, 248, 0.13);
+    --e-border: rgba(56, 189, 248, 0.32);
+
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 15px;
+    background: rgba(12, 16, 34, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-left: 3px solid var(--e-accent);
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.edu-item.edu-be {
+    --e-accent: #38bdf8;
+    --e-soft: rgba(14, 165, 233, 0.14);
+    --e-border: rgba(56, 189, 248, 0.38);
+}
+
+.edu-item.edu-diploma {
+    --e-accent: #34d399;
+    --e-soft: rgba(16, 185, 129, 0.14);
+    --e-border: rgba(52, 211, 153, 0.38);
+}
+
+.edu-item.edu-ssc {
+    --e-accent: #fbbf24;
+    --e-soft: rgba(245, 158, 11, 0.14);
+    --e-border: rgba(251, 191, 36, 0.38);
 }
 
 .edu-item:hover {
     transform: translateX(5px);
-    box-shadow: 0 0 18px rgba(0, 238, 255, 0.28);
+    background: rgba(20, 27, 52, 0.72);
+    border-color: var(--e-border);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 18px var(--e-soft);
+}
+
+.edu-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--e-soft);
+    border: 1px solid var(--e-border);
+    color: var(--e-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.edu-content {
+    flex: 1;
+    min-width: 0;
 }
 
 .edu-top {
@@ -539,37 +602,101 @@ section {
     justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px 10px;
     margin-bottom: 4px;
 }
 
 .edu-top h5 {
     font-size: 15.5px;
     font-weight: 600;
-    color: #fff;
+    color: #f8fafc;
 }
 
 .edu-date {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--e-accent);
+    background: var(--e-soft);
+    border: 1px solid var(--e-border);
+    padding: 2px 10px;
+    border-radius: 999px;
     white-space: nowrap;
 }
 
-.edu-item p {
-    font-size: 14px;
-    color: var(--muted-text);
-    margin-bottom: 6px;
+.edu-inst {
+    font-size: 13.5px;
+    color: #b8c4d9;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.45;
+}
+
+.edu-inst i {
+    color: var(--e-accent);
+    font-size: 15px;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.edu-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 9px;
 }
 
 .edu-score {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 12px;
     font-weight: 600;
-    color: #07001b;
-    background: var(--accent-btn);
-    padding: 2px 10px;
-    border-radius: 20px;
+    color: #f8fafc;
+    background: var(--e-soft);
+    border: 1px solid var(--e-border);
+    padding: 3px 11px;
+    border-radius: 999px;
+}
+
+.edu-score i {
+    color: var(--e-accent);
+    font-size: 13px;
+}
+
+.edu-tag {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.edu-meter {
+    height: 4px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.edu-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--e-accent), rgba(255, 255, 255, 0.85));
+    opacity: 0.85;
+}
+
+@media (max-width: 520px) {
+    .education-block { padding: 18px 16px; }
+    .edu-item { flex-direction: column; gap: 10px; }
 }
 
 /* SKILLS SECTION */
