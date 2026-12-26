@@ -123,13 +123,14 @@ if ("IntersectionObserver" in window) {
 }
 
 // ===================================================
-// Themed Project Showcase Modal & Interactive Mini-Demos
+// Themed Project Showcase Modal & Real-Feature Mini-Demos
 // ===================================================
 const modalData = {
     project: {
         shugo: {
             theme: "theme-shugo",
             image: "images/shugo.jpg",
+            logo: "images/shugo-logo.png",
             alt: "SHUGO cybersecurity multi-agent framework banner",
             badge: "Ongoing Project · Cyber AI",
             title: "SHUGO",
@@ -146,49 +147,53 @@ const modalData = {
         agribot: {
             theme: "theme-agribot",
             image: "images/agribot.jpg",
-            alt: "AGRIBOT smart agriculture banner",
-            badge: "AgriTech · Web App",
-            title: "AGRIBOT",
-            summary: "Agriculture-Green-Resource-Innovation-ChatBot-Organic-Technology",
+            logo: "images/agribot-logo.png",
+            alt: "AGRIBOT 2.0 smart agriculture banner",
+            badge: "AgriTech · Full-Stack Platform",
+            title: "AGRIBOT 2.0",
+            summary: "Farmer Marketplace, Crop Disease Detection, Price Predictor & AI Chatbot",
             highlights: [
-                "Built a web application for farmers solving real-world problems from crop cultivation to selling products.",
-                "Combined guided chatbot assistance with organic agriculture resources and product-selling workflows.",
-                "Implemented responsive UI layouts with HTML, CSS, JavaScript, and Bootstrap.",
-                "Connected backend operations and data storage using PHP and MySQL."
+                "Role-based accounts for Farmers, Buyers, and Admins (accounts module with phone & address profiles).",
+                "Direct Crop Marketplace & Orders: farmers list crops (price/kg, qty, location) and buyers place orders (Pending / Completed / Cancelled).",
+                "AI Tools suite: Leaf Disease Detection (diagnosis, confidence %, treatment), Crop Price Prediction, and Farmer AI Chatbot (fertilizers, crops, weather).",
+                "Analytics & Farmer Dashboard built with React (Vite) and Django REST Framework (evolved from original HTML/CSS/JS/Bootstrap/PHP/MySQL build)."
             ],
-            tags: ["HTML", "CSS", "JavaScript", "Bootstrap", "PHP", "MySQL"],
-            ctaText: "Ask About AGRIBOT"
+            tags: ["React (Vite)", "Django REST", "Python", "SQLite/MySQL", "PHP", "Bootstrap", "AI Tools"],
+            ctaText: "Ask About AGRIBOT 2.0"
         },
         smartspend: {
             theme: "theme-smartspend",
             image: "images/smartspend.jpg",
+            logo: "",
             alt: "SMARTSPEND-360x fintech analytics banner",
             badge: "AI & Fintech Analytics",
             title: "SMARTSPEND-360x",
-            summary: "SmartSpend 360 AI — Predictive Expense Tracking & Investment Management",
+            summary: "Predictive Expense Tracker, Voice Entry, Family Groups & Investment Portfolio",
             highlights: [
-                "Developed a predictive expense tracking system with multi-input support.",
-                "Added real-time analytics and spending insights powered by Python and Pandas.",
-                "Included investment management features inside a responsive React & JavaScript frontend.",
-                "Built high-performance backend APIs with FastAPI and MongoDB."
+                "FastAPI backend with modular routes: Auth, User Profile, Dashboard, Expenses, Investments, and Voice Assistant.",
+                "Multi-source expense entry with optional auto-categorization, monthly income/budget targets, and linked bank accounts.",
+                "Family Group creation & invite-code joining for collaborative household budgeting.",
+                "Investment Portfolio module tracking SIP, FD, Stock, and Gold holdings (invested amount vs current value)."
             ],
-            tags: ["Python", "FastAPI", "MongoDB", "React", "Pandas", "JavaScript"],
+            tags: ["Python", "FastAPI", "MongoDB", "React", "Pandas", "Voice API", "JavaScript"],
             ctaText: "Ask About SMARTSPEND-360x"
         },
         ums: {
             theme: "theme-ums",
             image: "images/ums.jpg",
+            logo: "",
             alt: "University Management System campus banner",
-            badge: "Desktop Application · Java",
+            badge: "Desktop Application · Advanced Java",
             title: "University Management System",
-            summary: "Desktop-based Student & Academic Data Management Application",
+            summary: "NetBeans Java/Swing Suite — Students, Faculty, Marks, Fees & Leave",
             highlights: [
-                "Built a desktop-based system for organizing and managing student and academic records.",
-                "Implemented core functionalities cleanly using object-oriented programming principles.",
-                "Developed with Advanced Java for structured, maintainable application modules."
+                "Login & main dashboard modules (Login.java, Project.java) built with Java Swing and JDBC (Conn.java).",
+                "Complete Student & Faculty lifecycle: Add, View, and Update records for students and teachers.",
+                "Leave Management workflows for both students and faculty with status viewing.",
+                "Examination & Fee modules: EnterMarks, ExaminationDetails, Marks sheets, FeeStructure, and StudentFeeForm."
             ],
-            tags: ["Advanced Java", "OOP", "Desktop App"],
-            ctaText: "Ask About This Project"
+            tags: ["Advanced Java", "Java Swing", "JDBC", "MySQL", "OOP", "NetBeans"],
+            ctaText: "Ask About UMS"
         }
     }
 };
@@ -196,6 +201,7 @@ const modalData = {
 const modal = document.getElementById("detail-modal");
 const modalClose = document.getElementById("modal-close");
 const modalHeroImg = document.getElementById("modal-hero-img");
+const modalLogoImg = document.getElementById("modal-logo-img");
 const modalBadge = document.getElementById("modal-badge");
 const modalTitle = document.getElementById("modal-title");
 const modalSummary = document.getElementById("modal-summary");
@@ -228,7 +234,19 @@ modalTabs.forEach((btn) => {
     btn.addEventListener("click", () => setModalTab(btn.dataset.tab));
 });
 
-// ---------------- Interactive Demo Builders ----------------
+function wireSubtabs(root) {
+    const btns = root.querySelectorAll(".demo-subtab");
+    const panels = root.querySelectorAll(".demo-subpanel");
+    btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const target = btn.dataset.sub;
+            btns.forEach((b) => b.classList.toggle("active", b === btn));
+            panels.forEach((p) => p.classList.toggle("active", p.dataset.sub === target));
+        });
+    });
+}
+
+// ---------------- 1. SHUGO Pipeline Demo ----------------
 function renderShugoDemo(root) {
     root.innerHTML = `
         <div class="demo-box">
@@ -260,14 +278,12 @@ function renderShugoDemo(root) {
         runBtn.disabled = true;
         logEl.textContent = "";
         for (let i = 0; i < 4; i++) {
-            const step = document.getElementById(`pipe-${i}`);
-            step.className = "pipe-step";
+            document.getElementById(`pipe-${i}`).className = "pipe-step";
         }
 
         logs.forEach((msg, idx) => {
             const t1 = setTimeout(() => {
-                const step = document.getElementById(`pipe-${idx}`);
-                if (step) step.classList.add("running");
+                document.getElementById(`pipe-${idx}`).classList.add("running");
                 const line = document.createElement("div");
                 line.textContent = msg;
                 logEl.appendChild(line);
@@ -275,10 +291,8 @@ function renderShugoDemo(root) {
             }, idx * 750);
             const t2 = setTimeout(() => {
                 const step = document.getElementById(`pipe-${idx}`);
-                if (step) {
-                    step.classList.remove("running");
-                    step.classList.add("done");
-                }
+                step.classList.remove("running");
+                step.classList.add("done");
                 if (idx === logs.length - 1) {
                     const done = document.createElement("div");
                     done.style.color = "#6ee7b7";
@@ -292,113 +306,217 @@ function renderShugoDemo(root) {
     });
 }
 
+// ---------------- 2. AGRIBOT 2.0 (4 Real Modules!) ----------------
 function renderAgribotDemo(root) {
+    let orderCount = 0;
+    const crops = [
+        { name: "Organic Wheat", price: 30, qty: 120, loc: "Pune" },
+        { name: "Basmati Rice", price: 45, qty: 80, loc: "Nashik" },
+        { name: "Fresh Tomatoes", price: 25, qty: 200, loc: "Satara" },
+        { name: "Red Onions", price: 28, qty: 150, loc: "Lasalgaon" }
+    ];
+
     root.innerHTML = `
         <div class="demo-box">
             <div class="demo-header">
-                <h4><i class='bx bxs-leaf'></i> AgriBot Farmer Assistant (Preview)</h4>
+                <h4><i class='bx bxs-leaf'></i> AGRIBOT 2.0 — Interactive Platform Preview</h4>
+                <span class="order-pill" id="agri-orders-pill">Orders: 0</span>
             </div>
-            <div class="quick-chips">
-                <button type="button" class="chip-btn" data-q="Best soil for wheat?">Best soil for wheat?</button>
-                <button type="button" class="chip-btn" data-q="Organic pest control?">Organic pest control?</button>
-                <button type="button" class="chip-btn" data-q="How to sell crops directly?">How to sell directly?</button>
-                <button type="button" class="chip-btn" data-q="Irrigation schedule tip?">Irrigation tip?</button>
+
+            <div class="demo-subtabs">
+                <button type="button" class="demo-subtab active" data-sub="market">Marketplace</button>
+                <button type="button" class="demo-subtab" data-sub="disease">Disease Scan</button>
+                <button type="button" class="demo-subtab" data-sub="price">Price Predictor</button>
+                <button type="button" class="demo-subtab" data-sub="chat">AI Chatbot</button>
             </div>
-            <div class="chat-window" id="agri-chat">
-                <div class="chat-msg bot">Namaste! I'm AgriBot. Tap a question above or type your farming query to preview how I guide farmers.</div>
+
+            <div class="demo-subpanel active" data-sub="market">
+                <div class="crop-grid" id="agri-crop-grid"></div>
             </div>
-            <div class="chat-input-row">
-                <input type="text" id="agri-input" placeholder="Ask about soil, crops, organic care...">
-                <button type="button" class="demo-btn" id="agri-send">Send</button>
+
+            <div class="demo-subpanel" data-sub="disease">
+                <div class="demo-controls">
+                    <select id="agri-leaf" aria-label="Sample leaf">
+                        <option value="apple">Apple Leaf (Spotted Sample)</option>
+                        <option value="tomato">Tomato Leaf (Blight Sample)</option>
+                        <option value="wheat">Wheat Leaf (Rust Sample)</option>
+                    </select>
+                    <button type="button" class="demo-btn" id="agri-scan-btn">Analyze Leaf</button>
+                </div>
+                <div class="result-card" id="agri-scan-out">Select a sample crop leaf and click <strong>Analyze Leaf</strong> to preview AGRIBOT's disease detection API response.</div>
+            </div>
+
+            <div class="demo-subpanel" data-sub="price">
+                <div class="demo-controls">
+                    <select id="agri-crop-sel" aria-label="Crop type">
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="onion">Onion</option>
+                    </select>
+                    <input type="text" id="agri-loc" value="Pune" placeholder="Location">
+                    <button type="button" class="demo-btn" id="agri-pred-btn">Predict Price</button>
+                </div>
+                <div class="result-card" id="agri-price-out">Pick a crop and mandi location to preview AGRIBOT's price forecast model.</div>
+            </div>
+
+            <div class="demo-subpanel" data-sub="chat">
+                <div class="quick-chips">
+                    <button type="button" class="chip-btn" data-q="Which fertilizer is best?">Fertilizer?</button>
+                    <button type="button" class="chip-btn" data-q="Best crops for this season?">Best crops?</button>
+                    <button type="button" class="chip-btn" data-q="Weather advice for farming?">Weather tip?</button>
+                    <button type="button" class="chip-btn" data-q="Organic pest control?">Pest control?</button>
+                </div>
+                <div class="chat-window" id="agri-chat">
+                    <div class="chat-msg bot">Namaste! I'm AgriBot. Ask me about fertilizers, best crops, weather, or organic pest care.</div>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="agri-input" placeholder="Ask about fertilizers, crops, weather...">
+                    <button type="button" class="demo-btn" id="agri-send">Send</button>
+                </div>
             </div>
         </div>
     `;
 
+    wireSubtabs(root);
+
+    // Marketplace
+    const grid = document.getElementById("agri-crop-grid");
+    const ordersPill = document.getElementById("agri-orders-pill");
+    crops.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "crop-card";
+        card.innerHTML = `
+            <div class="crop-card-head">
+                <strong>${c.name}</strong>
+                <span class="crop-price">₹${c.price}/kg</span>
+            </div>
+            <div class="crop-meta">${c.qty} kg available &bull; ${c.loc}</div>
+            <button type="button" class="demo-btn">Place Order (10 kg)</button>
+        `;
+        card.querySelector("button").addEventListener("click", (e) => {
+            orderCount += 1;
+            ordersPill.textContent = `Orders: ${orderCount}`;
+            e.target.textContent = "✓ Ordered (Pending)";
+            e.target.disabled = true;
+        });
+        grid.appendChild(card);
+    });
+
+    // Disease Scan (mirrors backend/ai/views.py logic)
+    document.getElementById("agri-scan-btn").addEventListener("click", () => {
+        const val = document.getElementById("agri-leaf").value;
+        const map = {
+            apple: { disease: "Apple Scab", conf: "94.5%", treat: "Apply fungicides containing captan or myclobutanil and remove fallen leaves." },
+            tomato: { disease: "Early Blight", conf: "91.8%", treat: "Use copper-based organic spray, prune lower leaves, and avoid overhead watering." },
+            wheat: { disease: "Yellow Leaf Rust", conf: "89.2%", treat: "Monitor humidity, apply recommended triazole fungicide, and grow resistant varieties." }
+        };
+        const res = map[val];
+        document.getElementById("agri-scan-out").innerHTML =
+            `<strong>Disease:</strong> ${res.disease} &nbsp;|&nbsp; <strong>Confidence:</strong> ${res.conf}<br><strong>Treatment:</strong> ${res.treat}`;
+    });
+
+    // Price Prediction (mirrors backend/ai/views.py: base_price * 1.15)
+    document.getElementById("agri-pred-btn").addEventListener("click", () => {
+        const crop = document.getElementById("agri-crop-sel").value;
+        const loc = document.getElementById("agri-loc").value.trim() || "Pune";
+        const baseMap = { wheat: 30, rice: 45, tomato: 25, onion: 28 };
+        const base = baseMap[crop] || 50;
+        const predicted = (base * 1.15).toFixed(2);
+        document.getElementById("agri-price-out").innerHTML =
+            `<strong>${crop.toUpperCase()} (${loc})</strong><br>Current Avg: ₹${base}/kg &nbsp;→&nbsp; <strong>Predicted: ₹${predicted}/kg</strong> <span class="status-chip ok">▲ UP +15%</span>`;
+    });
+
+    // Chatbot
     const chat = document.getElementById("agri-chat");
     const input = document.getElementById("agri-input");
-    const sendBtn = document.getElementById("agri-send");
-
-    function getReply(q) {
-        const low = q.toLowerCase();
-        if (low.includes("wheat") || low.includes("soil")) {
-            return "Wheat grows best in well-drained loamy or clay-loam soil (pH 6.0–7.0) with good organic compost before sowing.";
-        }
-        if (low.includes("pest") || low.includes("organic")) {
-            return "Try neem oil spray (3–5 ml per litre of water), yellow sticky traps, and companion planting with marigold to reduce pests naturally.";
-        }
-        if (low.includes("sell") || low.includes("market")) {
-            return "List fresh harvests directly on AGRIBOT's marketplace, include clear weight/quality photos, and compare local mandi prices first.";
-        }
-        if (low.includes("water") || low.includes("irrigat")) {
-            return "Water early in the morning to lower evaporation. Drip irrigation helps conserve up to 40–50% water while boosting root health.";
-        }
-        return "Great question! In the full PHP + MySQL app, AgriBot pairs your crop, season, and region to share step-by-step guidance.";
-    }
-
-    function pushMessage(text, role) {
+    const pushMessage = (text, role) => {
         const div = document.createElement("div");
         div.className = `chat-msg ${role}`;
         div.textContent = text;
         chat.appendChild(div);
         chat.scrollTop = chat.scrollHeight;
-    }
-
-    function handleQuery(text) {
-        const trimmed = text.trim();
-        if (!trimmed) return;
-        pushMessage(trimmed, "user");
+    };
+    const getReply = (q) => {
+        const low = q.toLowerCase();
+        if (low.includes("fertilizer")) return "For nitrogen deficiency, use Urea. For general balanced growth, NPK 19-19-19 is recommended.";
+        if (low.includes("weather")) return "Always check local humidity before spraying. Water early in the morning to reduce evaporation.";
+        if (low.includes("crop") || low.includes("season")) return "Wheat, chickpea, and onion perform well in Rabi season in Maharashtra with well-drained loamy soil.";
+        if (low.includes("pest") || low.includes("organic")) return "Try neem oil spray (3–5 ml/L water) and sticky traps for eco-friendly pest management.";
+        return "You can ask me about 'fertilizers', 'best crops', 'weather', or 'organic pest control'!";
+    };
+    const handleQuery = (text) => {
+        const t = text.trim();
+        if (!t) return;
+        pushMessage(t, "user");
         input.value = "";
-        const t = setTimeout(() => pushMessage(getReply(trimmed), "bot"), 280);
-        activeDemoTimers.push(t);
-    }
-
-    root.querySelectorAll(".chip-btn").forEach((chip) => {
-        chip.addEventListener("click", () => handleQuery(chip.dataset.q));
-    });
-    sendBtn.addEventListener("click", () => handleQuery(input.value));
-    input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") handleQuery(input.value);
-    });
+        activeDemoTimers.push(setTimeout(() => pushMessage(getReply(t), "bot"), 250));
+    };
+    root.querySelectorAll(".chip-btn").forEach((c) => c.addEventListener("click", () => handleQuery(c.dataset.q)));
+    document.getElementById("agri-send").addEventListener("click", () => handleQuery(input.value));
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") handleQuery(input.value); });
 }
 
+// ---------------- 3. SMARTSPEND-360x (Expenses + Investments!) ----------------
 function renderSmartSpendDemo(root) {
     const budget = 15000;
-    const totals = {
-        Food: 3200,
-        Travel: 1850,
-        Study: 1400,
-        Investing: 2500
-    };
+    const totals = { Food: 3200, Travel: 1850, Study: 1400, Bills: 2100 };
+    const investments = [
+        { type: "SIP", invested: 12000, current: 13850 },
+        { type: "FD", invested: 20000, current: 21400 },
+        { type: "Stock", invested: 8000, current: 9120 },
+        { type: "Gold", invested: 10000, current: 11250 }
+    ];
 
     root.innerHTML = `
         <div class="demo-box">
             <div class="demo-header">
-                <h4><i class='bx bx-line-chart'></i> SmartSpend Mini Expense Tracker (Sample Data)</h4>
+                <h4><i class='bx bx-line-chart'></i> SmartSpend-360x Interactive Preview</h4>
+                <span class="status-chip ok">Family Group: SS-2026</span>
             </div>
-            <div class="spend-stats">
-                <div class="stat-tile"><small>Monthly Budget</small><strong>₹15,000</strong></div>
-                <div class="stat-tile"><small>Total Spent</small><strong id="ss-total">₹0</strong></div>
-                <div class="stat-tile"><small>Remaining</small><strong id="ss-rem">₹0</strong></div>
+
+            <div class="demo-subtabs">
+                <button type="button" class="demo-subtab active" data-sub="exp">Expenses &amp; Budget</button>
+                <button type="button" class="demo-subtab" data-sub="inv">Investments (SIP / FD / Stock / Gold)</button>
             </div>
-            <div class="demo-controls">
-                <select id="ss-cat" aria-label="Expense category">
-                    <option value="Food">Food</option>
-                    <option value="Travel">Travel</option>
-                    <option value="Study">Study</option>
-                    <option value="Investing">Investing</option>
-                </select>
-                <input type="number" id="ss-amt" placeholder="Amount (₹)" min="1" value="500">
-                <button type="button" class="demo-btn" id="ss-add">+ Add Expense</button>
+
+            <div class="demo-subpanel active" data-sub="exp">
+                <div class="spend-stats">
+                    <div class="stat-tile"><small>Monthly Budget</small><strong>₹15,000</strong></div>
+                    <div class="stat-tile"><small>Total Spent</small><strong id="ss-total">₹0</strong></div>
+                    <div class="stat-tile"><small>Remaining</small><strong id="ss-rem">₹0</strong></div>
+                </div>
+                <div class="demo-controls">
+                    <select id="ss-cat" aria-label="Expense category">
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Study">Study</option>
+                        <option value="Bills">Bills</option>
+                    </select>
+                    <input type="number" id="ss-amt" placeholder="Amount (₹)" min="1" value="500">
+                    <button type="button" class="demo-btn" id="ss-add">+ Add Expense</button>
+                </div>
+                <div class="spend-bars" id="ss-bars"></div>
             </div>
-            <div class="spend-bars" id="ss-bars"></div>
+
+            <div class="demo-subpanel" data-sub="inv">
+                <div class="spend-stats">
+                    <div class="stat-tile"><small>Total Invested</small><strong id="inv-in">₹0</strong></div>
+                    <div class="stat-tile"><small>Current Value</small><strong id="inv-cur">₹0</strong></div>
+                    <div class="stat-tile"><small>Net Return</small><strong id="inv-ret">+0%</strong></div>
+                </div>
+                <div class="invest-grid" id="inv-grid"></div>
+            </div>
         </div>
     `;
+
+    wireSubtabs(root);
 
     const totalEl = document.getElementById("ss-total");
     const remEl = document.getElementById("ss-rem");
     const barsEl = document.getElementById("ss-bars");
 
-    function updateUI() {
+    function updateExpenses() {
         const sum = Object.values(totals).reduce((a, b) => a + b, 0);
         totalEl.textContent = `₹${sum.toLocaleString("en-IN")}`;
         const rem = budget - sum;
@@ -425,12 +543,38 @@ function renderSmartSpendDemo(root) {
         const amt = Number(document.getElementById("ss-amt").value);
         if (!amt || amt <= 0) return;
         totals[cat] = (totals[cat] || 0) + amt;
-        updateUI();
+        updateExpenses();
     });
+    updateExpenses();
 
-    updateUI();
+    // Investments
+    const totIn = investments.reduce((s, i) => s + i.invested, 0);
+    const totCur = investments.reduce((s, i) => s + i.current, 0);
+    document.getElementById("inv-in").textContent = `₹${totIn.toLocaleString("en-IN")}`;
+    document.getElementById("inv-cur").textContent = `₹${totCur.toLocaleString("en-IN")}`;
+    const retPct = (((totCur - totIn) / totIn) * 100).toFixed(1);
+    const retEl = document.getElementById("inv-ret");
+    retEl.textContent = `+${retPct}%`;
+    retEl.style.color = "#6ee7b7";
+
+    const invGrid = document.getElementById("inv-grid");
+    investments.forEach((inv) => {
+        const diff = inv.current - inv.invested;
+        const pct = ((diff / inv.invested) * 100).toFixed(1);
+        const card = document.createElement("div");
+        card.className = "invest-card";
+        card.innerHTML = `
+            <div class="crop-card-head">
+                <strong>${inv.type}</strong>
+                <span class="invest-gain">+₹${diff.toLocaleString("en-IN")} (+${pct}%)</span>
+            </div>
+            <div class="invest-sub">Invested: ₹${inv.invested.toLocaleString("en-IN")} &bull; Now: ₹${inv.current.toLocaleString("en-IN")}</div>
+        `;
+        invGrid.appendChild(card);
+    });
 }
 
+// ---------------- 4. University Management System (3 Java Modules!) ----------------
 function renderUmsDemo(root) {
     const records = [
         { roll: "CE-201", name: "Aarav Kulkarni", dept: "Computer", sem: "Sem 6", cgpa: "9.05" },
@@ -444,31 +588,67 @@ function renderUmsDemo(root) {
     root.innerHTML = `
         <div class="demo-box">
             <div class="demo-header">
-                <h4><i class='bx bxs-institution'></i> Student Records Lookup (Sample Data)</h4>
+                <h4><i class='bx bxs-institution'></i> UMS NetBeans Java Modules (Sample Preview)</h4>
             </div>
-            <div class="filter-pills">
-                <button type="button" class="filter-pill active" data-dept="All">All</button>
-                <button type="button" class="filter-pill" data-dept="Computer">Computer</button>
-                <button type="button" class="filter-pill" data-dept="IT">IT</button>
-                <button type="button" class="filter-pill" data-dept="AI & DS">AI &amp; DS</button>
+
+            <div class="demo-subtabs">
+                <button type="button" class="demo-subtab active" data-sub="students">Students</button>
+                <button type="button" class="demo-subtab" data-sub="marks">Exams &amp; Marks</button>
+                <button type="button" class="demo-subtab" data-sub="fees">Fees &amp; Leave</button>
             </div>
-            <div class="demo-controls">
-                <input type="text" id="ums-search" placeholder="Search by student name or roll number...">
+
+            <div class="demo-subpanel active" data-sub="students">
+                <div class="filter-pills">
+                    <button type="button" class="filter-pill active" data-dept="All">All</button>
+                    <button type="button" class="filter-pill" data-dept="Computer">Computer</button>
+                    <button type="button" class="filter-pill" data-dept="IT">IT</button>
+                    <button type="button" class="filter-pill" data-dept="AI & DS">AI &amp; DS</button>
+                </div>
+                <div class="demo-controls">
+                    <input type="text" id="ums-search" placeholder="Search by student name or roll number...">
+                </div>
+                <div class="ums-table-wrap">
+                    <table class="ums-table">
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Sem</th><th>CGPA</th></tr></thead>
+                        <tbody id="ums-tbody"></tbody>
+                    </table>
+                </div>
             </div>
-            <div class="ums-table-wrap">
-                <table class="ums-table">
-                    <thead>
-                        <tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Sem</th><th>CGPA</th></tr>
-                    </thead>
-                    <tbody id="ums-tbody"></tbody>
-                </table>
+
+            <div class="demo-subpanel" data-sub="marks">
+                <div class="ums-table-wrap">
+                    <table class="ums-table">
+                        <thead><tr><th>Subject</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th></tr></thead>
+                        <tbody>
+                            <tr><td>Data Structures &amp; Algorithms</td><td>28</td><td>63</td><td>91</td><td>A+</td></tr>
+                            <tr><td>Database Management (DBMS)</td><td>27</td><td>60</td><td>87</td><td>A</td></tr>
+                            <tr><td>Operating Systems (OS)</td><td>26</td><td>59</td><td>85</td><td>A</td></tr>
+                            <tr><td>Computer Networks (CNS)</td><td>29</td><td>64</td><td>93</td><td>O</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="demo-subpanel" data-sub="fees">
+                <div class="ums-table-wrap">
+                    <table class="ums-table">
+                        <thead><tr><th>Module</th><th>Detail</th><th>Amount / Date</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>FeeStructure</td><td>B.E. Computer (Per Sem)</td><td>₹48,500</td><td><span class="status-chip ok">Published</span></td></tr>
+                            <tr><td>StudentFeeForm</td><td>CE-204 &bull; Sem 6 Tuition</td><td>₹48,500</td><td><span class="status-chip ok">Paid</span></td></tr>
+                            <tr><td>StudentLeave</td><td>CE-201 &bull; Hackathon Travel</td><td>2 Days</td><td><span class="status-chip pending">Pending</span></td></tr>
+                            <tr><td>TeacherLeave</td><td>Prof. Kulkarni &bull; Conference</td><td>1 Day</td><td><span class="status-chip ok">Approved</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     `;
 
+    wireSubtabs(root);
+
     const tbody = document.getElementById("ums-tbody");
     const search = document.getElementById("ums-search");
-
     function renderRows() {
         const q = search.value.trim().toLowerCase();
         const filtered = records.filter((r) => {
@@ -476,12 +656,9 @@ function renderUmsDemo(root) {
             const textOk = !q || r.name.toLowerCase().includes(q) || r.roll.toLowerCase().includes(q);
             return deptOk && textOk;
         });
-
         tbody.innerHTML = "";
         if (!filtered.length) {
-            const tr = document.createElement("tr");
-            tr.innerHTML = `<td colspan="5" style="text-align:center;color:#94a3b8;">No matching student records.</td>`;
-            tbody.appendChild(tr);
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No matching student records.</td></tr>`;
             return;
         }
         filtered.forEach((r) => {
@@ -490,7 +667,6 @@ function renderUmsDemo(root) {
             tbody.appendChild(tr);
         });
     }
-
     root.querySelectorAll(".filter-pill").forEach((pill) => {
         pill.addEventListener("click", () => {
             root.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
@@ -499,7 +675,6 @@ function renderUmsDemo(root) {
             renderRows();
         });
     });
-
     search.addEventListener("input", renderRows);
     renderRows();
 }
@@ -526,6 +701,17 @@ function openModal(type, id) {
         modalHeroImg.alt = item.alt || item.title;
     }
 
+    if (modalLogoImg) {
+        if (item.logo) {
+            modalLogoImg.src = item.logo;
+            modalLogoImg.alt = `${item.title} logo`;
+            modalLogoImg.hidden = false;
+        } else {
+            modalLogoImg.src = "";
+            modalLogoImg.hidden = true;
+        }
+    }
+
     modalBadge.textContent = item.badge;
     modalTitle.textContent = item.title;
     modalSummary.textContent = item.summary;
@@ -533,7 +719,7 @@ function openModal(type, id) {
     modalBody.innerHTML = "";
     if (item.highlights) {
         const heading = document.createElement("p");
-        heading.innerHTML = "<strong>Key Highlights:</strong>";
+        heading.innerHTML = "<strong>Real Modules &amp; Highlights:</strong>";
         modalBody.appendChild(heading);
 
         const ul = document.createElement("ul");

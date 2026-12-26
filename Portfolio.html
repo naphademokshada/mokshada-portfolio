@@ -401,7 +401,7 @@
                     </div>
                     <div class="project-card-body">
                         <div class="card-top-row">
-                            <i class='bx bx-shield-quarter'></i>
+                            <img class="project-logo-badge" src="images/shugo-logo.png" alt="SHUGO official logo">
                             <span class="project-domain">Cybersecurity &bull; AI</span>
                         </div>
                         <h2>SHUGO</h2>
@@ -422,23 +422,22 @@
                 <article class="project-card reveal">
                     <div class="project-media media-agribot">
                         <img src="images/agribot.jpg" alt="AGRIBOT smart agriculture platform preview" loading="lazy">
-                        <span class="status-badge">Web App</span>
+                        <span class="status-badge">Full Stack</span>
                     </div>
                     <div class="project-card-body">
                         <div class="card-top-row">
-                            <i class='bx bxs-leaf'></i>
-                            <span class="project-domain">Agriculture &bull; Chatbot</span>
+                            <img class="project-logo-badge" src="images/agribot-logo.png" alt="AGRIBOT official logo">
+                            <span class="project-domain">AgriTech &bull; Marketplace &amp; AI</span>
                         </div>
-                        <h2>AGRIBOT</h2>
-                        <p class="project-tagline">Agriculture-Green-Resource-Innovation-ChatBot-Organic-Technology</p>
-                        <p>Web application for farmers solving real-world problems right from crop cultivation to selling their products directly with chatbot-guided assistance.</p>
+                        <h2>AGRIBOT 2.0</h2>
+                        <p class="project-tagline">Farmer Marketplace, Crop Disease Detection, Price Predictor &amp; AI Chatbot</p>
+                        <p>End-to-end agriculture platform with Farmer/Buyer/Admin roles, direct crop marketplace &amp; orders, ML disease detection, crop price prediction, analytics, and an AI assistant.</p>
                         <div class="tech-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>Bootstrap</span>
-                            <span>PHP</span>
-                            <span>MySQL</span>
+                            <span>React (Vite)</span>
+                            <span>Django REST</span>
+                            <span>Python</span>
+                            <span>PHP / MySQL</span>
+                            <span>HTML/CSS/JS</span>
                         </div>
                         <button type="button" class="read modal-trigger" data-modal-type="project" data-id="agribot">Open Project <i class='bx bx-right-arrow-alt btn-arrow'></i></button>
                     </div>
@@ -452,18 +451,18 @@
                     <div class="project-card-body">
                         <div class="card-top-row">
                             <i class='bx bx-line-chart'></i>
-                            <span class="project-domain">FinTech &bull; Analytics</span>
+                            <span class="project-domain">FinTech &bull; AI</span>
                         </div>
                         <h2>SMARTSPEND-360x</h2>
-                        <p class="project-tagline">SmartSpend 360 AI — Predictive Expense Tracker</p>
-                        <p>Developed a predictive expense tracking system with multi-input support, real-time analytics, and investment management features.</p>
+                        <p class="project-tagline">Predictive Expense Tracker, Voice Entry, Family Groups &amp; Investments</p>
+                        <p>Full-stack finance platform with auto-categorized expenses, voice assistant input, linked bank accounts, family budget groups, and SIP/FD/Stock/Gold investment tracking.</p>
                         <div class="tech-tags">
                             <span>Python</span>
                             <span>FastAPI</span>
                             <span>MongoDB</span>
                             <span>React</span>
                             <span>Pandas</span>
-                            <span>JavaScript</span>
+                            <span>Voice API</span>
                         </div>
                         <button type="button" class="read modal-trigger" data-modal-type="project" data-id="smartspend">Open Project <i class='bx bx-right-arrow-alt btn-arrow'></i></button>
                     </div>
@@ -477,14 +476,16 @@
                     <div class="project-card-body">
                         <div class="card-top-row">
                             <i class='bx bxs-institution'></i>
-                            <span class="project-domain">EdTech &bull; Java</span>
+                            <span class="project-domain">EdTech &bull; Advanced Java</span>
                         </div>
                         <h2>University Management System</h2>
-                        <p class="project-tagline">Student &amp; Academic Data Management</p>
-                        <p>Desktop-based application for managing student and academic data with core functionalities cleanly implemented using object-oriented programming.</p>
+                        <p class="project-tagline">Students, Faculty, Marks, Fees &amp; Leave Management Suite</p>
+                        <p>NetBeans desktop application with login authentication, student &amp; faculty CRUD, leave tracking, exam marks entry, fee structure tables, and student fee forms.</p>
                         <div class="tech-tags">
                             <span>Advanced Java</span>
-                            <span>OOP</span>
+                            <span>Swing / OOP</span>
+                            <span>MySQL</span>
+                            <span>NetBeans</span>
                         </div>
                         <button type="button" class="read modal-trigger" data-modal-type="project" data-id="ums">Open Project <i class='bx bx-right-arrow-alt btn-arrow'></i></button>
                     </div>
@@ -720,9 +721,14 @@
                 <img id="modal-hero-img" src="" alt="">
                 <div class="modal-hero-scrim"></div>
                 <div class="modal-hero-text">
-                    <span class="modal-badge" id="modal-badge"></span>
-                    <h2 id="modal-title"></h2>
-                    <p class="modal-summary" id="modal-summary"></p>
+                    <div class="modal-title-row">
+                        <img id="modal-logo-img" class="modal-logo-badge" src="" alt="" hidden>
+                        <div>
+                            <span class="modal-badge" id="modal-badge"></span>
+                            <h2 id="modal-title"></h2>
+                            <p class="modal-summary" id="modal-summary"></p>
+                        </div>
+                    </div>
                 </div>
             </div>
 

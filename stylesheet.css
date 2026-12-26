@@ -2402,6 +2402,155 @@ section {
     .modal-inner { padding: 16px 18px 22px; }
 }
 
+.project-logo-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 5px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+    flex-shrink: 0;
+}
+
+.modal-title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.modal-logo-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 6px;
+    border: 2px solid var(--m-accent-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+    flex-shrink: 0;
+}
+
+.modal-logo-badge[hidden] {
+    display: none;
+}
+
+/* Sub-tabs inside Interactive Demos */
+.demo-subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.demo-subtab {
+    padding: 6px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--m-accent-border);
+    background: rgba(0, 0, 0, 0.28);
+    color: var(--m-text-sub);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.demo-subtab.active {
+    background: var(--m-accent);
+    color: #06140d;
+    font-weight: 600;
+}
+
+.demo-subpanel { display: none; }
+.demo-subpanel.active { display: block; }
+
+/* AgriBot Marketplace Cards */
+.crop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.crop-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(3, 18, 11, 0.65);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.crop-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.crop-card strong { color: #ecfdf5; font-size: 14px; }
+.crop-price { color: #6ee7b7; font-size: 13px; font-weight: 600; }
+.crop-meta { color: #a7f3d0; font-size: 12px; margin-bottom: 6px; }
+
+.order-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: #052e16;
+    background: #34d399;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.result-card {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--m-accent-border);
+    color: #e2e8f0;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.result-card strong { color: var(--m-accent); }
+
+/* SmartSpend Investment Cards */
+.invest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.invest-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+.invest-card strong { color: #f5f3ff; font-size: 14px; }
+.invest-gain { color: #6ee7b7; font-size: 12.5px; font-weight: 600; }
+.invest-sub { color: #c4b5fd; font-size: 12px; margin-top: 2px; }
+
+.status-chip {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-chip.ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.status-chip.pending { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+
+@media (max-width: 600px) {
+    .crop-grid, .invest-grid { grid-template-columns: 1fr; }
+    .modal-title-row { gap: 12px; }
+    .modal-logo-badge { width: 52px; height: 52px; }
+}
+
 /* KEYFRAMES */
 @keyframes floatImage {
     0%, 100% { transform: translateY(0); }
