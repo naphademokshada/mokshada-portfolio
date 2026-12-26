@@ -164,7 +164,7 @@ const modalData = {
             logo: "images/shugo-logo.png",
             alt: "SHUGO cybersecurity multi-agent framework banner",
             badge: "Ongoing Project · Cyber AI",
-            title: "SHUGO",
+            title: "SHUGO (Secure Hazards Unified Guardian Orchestrated Framework)",
             summary: "Autonomous Collaborative Multi-Agent Framework for Cyber Threat Analysis",
             highlights: [
                 "Building a LangGraph multi-agent cybersecurity framework to automate threat detection and validation.",
@@ -179,9 +179,9 @@ const modalData = {
             theme: "theme-agribot",
             image: "images/agribot.jpg",
             logo: "images/agribot-logo.png",
-            alt: "AGRIBOT 2.0 smart agriculture banner",
+            alt: "AGRIBOT smart agriculture banner",
             badge: "AgriTech · Full-Stack Platform",
-            title: "AGRIBOT 2.0",
+            title: "AGRIBOT (Agriculture Green Resource Innovation Chatbot Organic Technology)",
             summary: "Farmer Marketplace, Crop Disease Detection, Price Predictor & AI Chatbot",
             highlights: [
                 "Role-based accounts for Farmers, Buyers, and Admins (accounts module with phone & address profiles).",
@@ -190,7 +190,7 @@ const modalData = {
                 "Analytics & Farmer Dashboard built with React (Vite) and Django REST Framework (evolved from original HTML/CSS/JS/Bootstrap/PHP/MySQL build)."
             ],
             tags: ["React (Vite)", "Django REST", "Python", "SQLite/MySQL", "PHP", "Bootstrap", "AI Tools"],
-            ctaText: "Ask About AGRIBOT 2.0"
+            ctaText: "Ask About AGRIBOT"
         },
         smartspend: {
             theme: "theme-smartspend",
@@ -337,7 +337,7 @@ function renderShugoDemo(root) {
     });
 }
 
-// ---------------- 2. AGRIBOT 2.0 (4 Real Modules!) ----------------
+// ---------------- 2. AGRIBOT (4 Real Modules!) ----------------
 function renderAgribotDemo(root) {
     let orderCount = 0;
     const crops = [
@@ -350,7 +350,7 @@ function renderAgribotDemo(root) {
     root.innerHTML = `
         <div class="demo-box">
             <div class="demo-header">
-                <h4><i class='bx bxs-leaf'></i> AGRIBOT 2.0 — Interactive Platform Preview</h4>
+                <h4><i class='bx bxs-leaf'></i> AGRIBOT — Interactive Platform Preview</h4>
                 <span class="order-pill" id="agri-orders-pill">Orders: 0</span>
             </div>
 
