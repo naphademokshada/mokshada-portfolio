@@ -8,13 +8,14 @@
     const roles = [
         "Full-Stack Developer",
         "Data Science & AI Enthusiast",
-        "Java & Python Programmer",
+        "Java Python Programmer",
         "SIH 2025 Semifinalist"
     ];
 
     if (typeof Typed !== "undefined") {
         new Typed(target, {
             strings: roles,
+            contentType: "null",
             typeSpeed: 65,
             backSpeed: 40,
             startDelay: 450,
