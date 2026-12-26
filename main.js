@@ -815,23 +815,28 @@ document.addEventListener("keydown", (event) => {
 });
 
 // ===================================================
-// Contact Form Validation & Direct Email (mailto) Flow
+// Contact Form — Direct Email to mokshadanaphade@gmail.com
+// (via FormSubmit AJAX with mailto fallback)
 // ===================================================
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
+const sendBtn = document.getElementById("send-btn");
 
 if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         const name = document.getElementById("contact-name").value.trim();
         const email = document.getElementById("contact-email").value.trim();
         const subjectInput = document.getElementById("contact-subject").value.trim();
         const message = document.getElementById("contact-message").value.trim();
+        const honey = contactForm.querySelector('input[name="_honey"]')?.value || "";
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         formStatus.className = "form-status";
         formStatus.innerHTML = "";
+
+        if (honey) return; // spam trap
 
         if (!name) {
             formStatus.textContent = "Please enter your name.";
@@ -851,20 +856,52 @@ if (contactForm && formStatus) {
             return;
         }
 
-        const subject = encodeURIComponent(subjectInput || `Portfolio Message from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-        const mailtoUrl = `mailto:mokshadanaphade@gmail.com?subject=${subject}&body=${body}`;
+        const subject = subjectInput || `Portfolio Message from ${name}`;
+        const mailtoUrl = `mailto:mokshadanaphade@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
 
-        formStatus.classList.add("success");
-        formStatus.append(`Thanks, ${name}! Opening your email app — or click `);
+        if (sendBtn) {
+            sendBtn.disabled = true;
+            sendBtn.textContent = "Sending...";
+        }
 
-        const mailLink = document.createElement("a");
-        mailLink.href = mailtoUrl;
-        mailLink.textContent = "here to send via email";
-        formStatus.appendChild(mailLink);
-        formStatus.append(".");
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/mokshadanaphade@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    _replyto: email,
+                    _subject: subject,
+                    _template: "table",
+                    message
+                })
+            });
 
-        window.location.href = mailtoUrl;
-        contactForm.reset();
+            const data = await response.json().catch(() => ({}));
+            if (response.ok && data.success !== "false") {
+                formStatus.classList.add("success");
+                formStatus.textContent = `Message sent directly to Mokshada! Thank you, ${name}.`;
+                contactForm.reset();
+            } else {
+                throw new Error(data.message || "Delivery failed");
+            }
+        } catch (err) {
+            formStatus.classList.add("error");
+            formStatus.append("Could not send automatically. Please click ");
+            const mailLink = document.createElement("a");
+            mailLink.href = mailtoUrl;
+            mailLink.textContent = "here to email directly";
+            formStatus.appendChild(mailLink);
+            formStatus.append(".");
+        } finally {
+            if (sendBtn) {
+                sendBtn.disabled = false;
+                sendBtn.textContent = "Send Message";
+            }
+        }
     });
 }

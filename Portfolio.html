@@ -691,7 +691,9 @@
                 </div>
 
                 <div class="contact-form reveal">
-                    <form id="contact-form" novalidate>
+                    <form id="contact-form" action="https://formsubmit.co/mokshadanaphade@gmail.com" method="POST" novalidate>
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <input type="hidden" name="_template" value="table">
                         <div class="input-group">
                             <input type="text" id="contact-name" name="name" placeholder="Your Name" required>
                         </div>
@@ -704,7 +706,7 @@
                         <div class="input-group">
                             <textarea id="contact-message" name="message" rows="6" placeholder="Your Message" required></textarea>
                         </div>
-                        <button type="submit" class="btn-box send-btn">Send Message</button>
+                        <button type="submit" class="btn-box send-btn" id="send-btn">Send Message</button>
                         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
