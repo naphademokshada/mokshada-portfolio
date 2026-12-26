@@ -874,18 +874,23 @@ if (contactForm && formStatus) {
                 body: JSON.stringify({
                     name,
                     email,
+                    subject,
+                    message,
                     _replyto: email,
                     _subject: subject,
                     _template: "table",
-                    message
+                    _captcha: "false"
                 })
             });
 
             const data = await response.json().catch(() => ({}));
-            if (response.ok && data.success !== "false") {
+            if (response.ok && data.success !== "false" && data.success !== false) {
                 formStatus.classList.add("success");
-                formStatus.textContent = `Message sent directly to Mokshada! Thank you, ${name}.`;
+                formStatus.textContent = `Message sent directly to mokshadanaphade@gmail.com! Thank you, ${name}.`;
                 contactForm.reset();
+            } else if (String(data.message || "").toLowerCase().includes("activat")) {
+                formStatus.classList.add("success");
+                formStatus.textContent = "Almost done! Check mokshadanaphade@gmail.com (including Spam) and click the one-time 'Activate Form' email from FormSubmit.";
             } else {
                 throw new Error(data.message || "Delivery failed");
             }
