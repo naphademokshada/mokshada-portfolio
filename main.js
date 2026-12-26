@@ -886,7 +886,7 @@ if (contactForm && formStatus) {
             const data = await response.json().catch(() => ({}));
             if (response.ok && data.success !== "false" && data.success !== false) {
                 formStatus.classList.add("success");
-                formStatus.textContent = `Message sent directly to mokshadanaphade@gmail.com! Thank you, ${name}.`;
+                formStatus.textContent = "Successfully sent! Thank you for contacting me.";
                 contactForm.reset();
             } else if (String(data.message || "").toLowerCase().includes("activat")) {
                 formStatus.classList.add("success");
